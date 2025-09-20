@@ -1,9 +1,12 @@
 const express = require('express');
+const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
 
 const app = express();
 
 app.get('/', (req, res) => {
-    res.send('My name is Kate')
+    fetch("http://localhost:3005").then(res =>res.json()).then(date => {
+        res.send(`Current date is ${date}\n`)
+    })
 });
 
 app.listen(3001, () => {
